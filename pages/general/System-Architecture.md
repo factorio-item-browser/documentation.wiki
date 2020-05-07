@@ -1,7 +1,7 @@
 The FIB project uses several components to make providing the data possible. The following picture shows a rough 
 overview about the system architecture operating in the background.
 
-![System Architecture](/asset/image/general/system-architecture.png)
+[[/asset/image/general/system-architecture.png|System architecture]]
 
 The image shows the following components:
 
