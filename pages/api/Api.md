@@ -5,7 +5,7 @@ a JSON based interface.
 
 ## System architecture
 
-[[/asset/image/export-queue/system-architecture.png|System architecture]]
+[[/asset/image/api/system-architecture.png|System architecture]]
 
 The API uses a MySQL database to store all the data to all known combinations of mods. This database will grow as more
 and more combinations get imported into it.
