@@ -13,7 +13,7 @@ If a consumer of the API needs the combination id, it is advised to use the comb
 |3.|Calculate md5 hash|The md5 hash of the JSON string is calculated.|83f899a6ba398f56a70492907650dc3e|
 |4.|Transform to UUID|The md5 hash is transformed into a UUID.|83f899a6-ba39-8f56-a704-92907650dc3e|
 
-##### Notes:
+#### Notes:
 
 - The sorting uses the ASCII codes of the characters. This is why capital letters gets sorted before small ones,
   i.e. why "Foo" is before "base" in the example above. 

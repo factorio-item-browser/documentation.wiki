@@ -1,14 +1,14 @@
 [[/asset/image/sidebar-logo.png]]
 
-* [[Home]]
-* [[System Architecture]]
+- [[Home]]
+- [[System Architecture]]
 
 #### [[Api]]
 
-* [[Calculation of Combination Ids]]
+- [[Calculation of Combination Ids]]
 
 #### [[Export]]
 
-* [[Export Process]]
+- [[Export Process]]
 
 #### [[Export Queue]]
