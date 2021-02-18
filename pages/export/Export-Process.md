@@ -1,14 +1,14 @@
 This page describes the actual process of exporting data from the game.
 
-#### 1. Request export job from the Export Queue
+#### 1. Request export job from the Combination API
 
 Class: `FactorioItemBrowser\Export\Command\ProcessCommand`
 
-The Export is requesting the next export job from the Export Queue with the status `queued`. If the queue does not a
-matching job, we are already done, and wait for the next cron trigger.
+The Export is requesting the next export job from the Combination API with the status `queued`. If the API does not 
+provide a matching job, we are already done, and wait for the next cron trigger.
 
-The "next" export job is currently the oldest job with the `queued` status, but this may change in the future with 
-introducing job priorities.
+The "next" export job is currently the oldest job with the `queued` status, paying attention to the priority of the job,
+so that e.g. jobs triggered by a user are preferred to those triggered by an automatic update.
 
 #### 2. Download required mods from the Factorio Mod Portal
 

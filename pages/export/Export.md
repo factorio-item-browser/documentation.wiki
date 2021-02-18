@@ -1,9 +1,9 @@
 The Export is the component actually launching Factorio and dumping all the data directly from the game. After 
-processing the data it will get uploaded to the web server.
+processing the data, it will get uploaded to the web server.
 
 [[/asset/image/export/system-architecture.png|System architecture]]
 
-The Export uses the Export Queue to ask for new combination of mods to process. It manages a local copy of Factorio, 
+The Export uses the Combination API to ask for new combination of mods to process. It manages a local copy of Factorio, 
 which it will launch for each export job to get the required data for further processing. The required mods will
 be downloaded from the Factorio Mod Portal through their API.
 
