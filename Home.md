@@ -7,6 +7,7 @@ Welcome to the wiki of the Factorio Item Browser project!
 - [[System Architecture]] - _The general system architecture behind the Factorio Item Browser._
 - [[External Tools]] - _How external tools can access the data of the Factorio Item Browser._
 - [[Data Api]] - _The main API providing the data to items, recipes etc._
+  - [[Data Format]] - _The basic data format and what values are available through the Data API._
 - [[Combination Api]] - _The metadata API providing information about combination of mods._
   - [[Calculation of Combination Ids]] - _How the Combination IDs are generated._
   - [[Export Job State Flow]] - _The states an export job goes through._
