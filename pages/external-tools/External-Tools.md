@@ -28,8 +28,8 @@ releases.
 
 ### Data API (a.k.a. "API")
 
-- **Base URL: https://api.factorio-item-browser.com/**
-- **API Specification: https://docs.factorio-item-browser.com/api/**
+- **Base URL: https://data-api.factorio-item-browser.com/**
+- **API Specification: https://docs.factorio-item-browser.com/data-api/**
 
 The Data API, or historically only the "API" as it was the first one to be built, is the most complex API, because it
 holds all the data of the items, recipes etc.
@@ -107,7 +107,7 @@ create that item.
 
 ```http request
 POST /b5775459-78a6-d8bb-d175-ad8a210ba378/item/product HTTP/2
-Host: api.factorio-item-browser.com
+Host: data-api.factorio-item-browser.com
 Api-Key: abc
 Accept-Language: en
 Content-Type: application/json
@@ -231,7 +231,7 @@ But which machines can actually produce the recipe from example #2? Let's find i
 
 ```http request
 POST /b5775459-78a6-d8bb-d175-ad8a210ba378/recipe/machines HTTP/2
-Host: api.factorio-item-browser.com
+Host: data-api.factorio-item-browser.com
 Api-Key: abc
 Accept-Language: en
 Content-Type: application/json

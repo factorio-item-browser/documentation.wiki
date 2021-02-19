@@ -20,12 +20,12 @@ The states have the following meaning:
 - **uploading:** The Export finished gathering and processing all the data, and is currently uploading it to the FTP 
   space.
 
-- **uploaded:** The Export finished uploading the data, and thus completed its part on the export job. The API Import is
-  looking for this status to further process the jobs. While technically export jobs in this state build a second queue,
-  it won't really fill up as the API Import is quicker with importing the data into the database than the export can 
-  run the Factorio game to gather the data.
+- **uploaded:** The Export finished uploading the data, and thus completed its part on the export job. The Data API
+  Import is looking for this status to further process the jobs. While technically export jobs in this state build a
+  second queue, it won't really fill up as the API Import is quicker with importing the data into the database than the
+  export can run the Factorio game to gather the data.
 
-- **importing:** The API Import is currently writing all the data to the API database.
+- **importing:** The Data API Import is currently writing all the data to the API database.
 
 - **done:** The export job has been fully processed, and its data is available for the Portal Frontend to be displayed.
   This state is final and no further steps will be done on this export job. Enjoy your data!

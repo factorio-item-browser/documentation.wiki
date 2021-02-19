@@ -14,7 +14,7 @@ The image shows the following components:
   from the web browser will go through this API. It uses a local database to store mostly session information to the 
   users, like their settings and which pages they have viewed.
 
-- **API:** The main API of the FIB, having all the items and recipes. This API is the actual data source for the 
+- **Data API:** The main API of the FIB, having all the items and recipes. This API is the actual data source for the 
   frontend, providing all the details to items, recipes, a search engine and so on. If external tools are interested
   in the data as well, then this API is the starting point. It of course has its own database to store all the data in.
   This database is by far the biggest one.
@@ -31,7 +31,7 @@ The image shows the following components:
   data, including all the icons, is then uploaded through FTP to the webserver, and the job is updated in the 
   Combination API.
   
-- **API Import:** The API import is the counterpart of the Export on the webserver. When the data is uploaded to the 
-  FTP space, the Import will read it and insert it into the API database. The API import is actually the only part 
-  writing to the API database (except for the search cache), the API itself is only reading from it.
+- **Data API Import:** The Data API import is the counterpart of the Export on the webserver. When the data is 
+  uploaded to the FTP space, the Import will read it and insert it into the API database. The API import is actually 
+  the only part writing to the API database (except for the search cache), the Data API itself is only reading from it.
 

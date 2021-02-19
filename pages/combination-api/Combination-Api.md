@@ -5,7 +5,7 @@ Additionally, the Combination API also provides the ability to create export job
 in a queue-like fashion. Other components can ask the Combination API for jobs in a specific state to continue the 
 export process, yet the Combination API does not take any active part in the process beside storing the export jobs.
 
-**API specification: https://docs.factorio-item-browser.com/combination-api**
+**OpenAPI specification: https://docs.factorio-item-browser.com/combination-api**
 
 ## System architecture
 
@@ -14,7 +14,7 @@ export process, yet the Combination API does not take any active part in the pro
 The Combination API has its own database for two purposes: Store already known combinations with their mods, so e.g. 
 getting the list of mods from a combination id is possible, and managing the export jobs.
 
-While the main API has the Factorio game as its only data source, the Combination API uses the
+While the Data API has the Factorio game as its only data source, the Combination API uses the
 [Factorio Mod Portal](https://mods.factorio.com/) (or rather its API) to get all required data about mods.  
 
 Next to that, there are three internal components of the FIB using the Combination API:
@@ -27,9 +27,9 @@ Next to that, there are three internal components of the FIB using the Combinati
   will update the status several times to signal the process of the export job, eventually setting it to `uploaded`
   when finished.
 
-- **API Import:** The API Import will look for any jobs with the status `uploaded`, signaling that the data has been
-  in fact uploaded to the FTP space. It will import the data of these jobs into the database of the API, updating the
-  job status to eventually read `done`. 
+- **Data API Import:** The Data API Import will look for any jobs with the status `uploaded`, signaling that the data
+  has been in fact uploaded to the FTP space. It will import the data of these jobs into the database of the API,
+  updating the job status to eventually read `done`. 
 
 For further details on the states of an export job, see [[Export Job State Flow]]
 

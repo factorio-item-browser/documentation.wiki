@@ -6,7 +6,7 @@ Welcome to the wiki of the Factorio Item Browser project!
 
 - [[System Architecture]] - _The general system architecture behind the Factorio Item Browser._
 - [[External Tools]] - _How external tools can access the data of the Factorio Item Browser._
-- [[Api]] - _The main API providing the data to items, recipes etc._
+- [[Data Api]] - _The main API providing the data to items, recipes etc._
 - [[Combination Api]] - _The metadata API providing information about combination of mods._
   - [[Calculation of Combination Ids]] - _How the Combination IDs are generated._
   - [[Export Job State Flow]] - _The states an export job goes through._
@@ -18,6 +18,6 @@ Welcome to the wiki of the Factorio Item Browser project!
 - OpenAPI specifications:
   - [Combination API](https://docs.factorio-item-browser.com/combination-api/) - _The API managing the combinations on
     a meta level._
-  - [Data API](https://docs.factorio-item-browser.com/api/) - _The main data providing API._
+  - [Data API](https://docs.factorio-item-browser.com/data-api/) - _The main data providing API._
   - [Portal API](https://docs.factorio-item-browser.com/portal-api/) - _Not meant to be used by others. This is only 
     here for completeness._
