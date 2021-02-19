@@ -12,3 +12,12 @@ Welcome to the wiki of the Factorio Item Browser project!
   - [[Export Job State Flow]] - _The states an export job goes through._
 - [[Export]] - _The export component, extracting all the data from the Factorio game._
   - [[Export Process]] - _The export process described in more detail._ 
+
+#### External Documents:
+
+- OpenAPI specifications:
+  - [Combination API](https://docs.factorio-item-browser.com/combination-api/) - _The API managing the combinations on
+    a meta level._
+  - [Data API](https://docs.factorio-item-browser.com/api/) - _The main data providing API._
+  - [Portal API](https://docs.factorio-item-browser.com/portal-api/) - _Not meant to be used by others. This is only 
+    here for completeness._
