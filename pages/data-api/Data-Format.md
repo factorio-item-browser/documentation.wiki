@@ -4,8 +4,6 @@ actual response structures, have a look in the [OpenAPI specification](https://d
 
 ### Item
 
-The term "item" is seen in a more generic way and includes both, actual items and fluids. 
-
 | Name        | Type              | Example                      | Description                                                        |
 |-------------|-------------------|------------------------------|--------------------------------------------------------------------|
 | type        | "item" \| "fluid" | "item"                       | The actual type of the item.                                       |

@@ -11,6 +11,7 @@
 #### [[Data Api]]
 
 - [[Data Format]]
+- [[Auto Update]]
 
 #### [[Export]]
 
