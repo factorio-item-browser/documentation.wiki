@@ -54,10 +54,12 @@ clear of how the APIs work. If anything is not clear, feel free to ask me on my 
 
 For the example, we are taking the combination consisting of the base mod, and Krastorio2.
 
-### Example 1: Fetch combination status from the Combination API
+### Example 1: Fetch Combination ID from mod names
 
-A first step in most cases is to request the status of a combination from the Combination API, with the side effect
-that a list of mod names get "converted" to the combination id needed to access the Data API.
+A first step in most cases is to "convert" the list of mods to the Combination ID required for the Data API. If the 
+Combination ID is already known, then this step can be skipped.
+
+To get the Combination ID, send the according request to the Combination API:
 
 ```http request
 GET /status HTTP/2
@@ -75,29 +77,46 @@ This request will yield the following response:
   "modNames": [
     "Krastorio2",
     "base"
-  ],
-  "isDataAvailable": true,
-  "exportTime": "2020-09-19T12:04:02+02:00"
+  ]
 }
 ```
 
-The important things to note are the `id`, which will need to access the Data API, and that `isDataAvailable` is set to
-`true` meaning the data is actually available in the Data API.
+You see the `id`, which is the full Combination ID required by the Data API. as well as the `shortId`, which is used
+by the Factorio Item Browser website in the URL.
 
-If you already know the combination id, you can specify that instead of the mod names. The following request will return
-the same response:
+The response also contains information about whether data is available in the Data API. This information is considered
+deprecated, and will be removed in the future, so don't use this anymore. Instead, see example #2 to get the status of
+the combination.
+
+### Example 2: Fetch combination status from the Data API
+
+When the Combination ID is known, you can request the status of the Combination from the Data API, telling you whether
+data is actually available.
 
 ```http request
-GET /status HTTP/2
-Host: combination-api.factorio-item-browser.com
-Combination-Id: b5775459-78a6-d8bb-d175-ad8a210ba378
+GET /b5775459-78a6-d8bb-d175-ad8a210ba378 HTTP/2
+Host: data-api.factorio-item-browser.com
 Api-Key: abc
 ```
 
-As a note: The `shortId` can be used to view the combination in the FIB by playing it into the URL: 
-https://www.factorio-item-browser.com/5wq8Z34w6Jpqorl6j0prxS/
+This request will yield the following response:
 
-### Example 2: Request production recipes of an item
+```json
+{
+    "dataVersion": 1,
+    "importTime": "2021-12-24T14:07:22+01:00"
+}
+```
+
+The response contains a timestamp of when the data was (last) imported into the database, which gives you a rough
+estimate of how old the data is. The `dataVersion` specifies, which version of data is available, currently always 1,
+but new data will be added soon.
+
+If data is not available, the server will answer with a status code 404 instead. Note that all endpoints will actually
+return with 404 on unavailable combinations, but some endpoints may also return a 404 in other circumstances (like 
+unknown recipes).
+
+### Example 3: Request production recipes of an item
 
 With knowing the id of our combination, and that the data is actually available, we can now send requests to the Data
 API.
@@ -225,7 +244,7 @@ The essential data is below the `recipes` key: Here you find the one recipe prod
 with its expensive variant. The Data API will always return both variants (if available) in this format whenever a 
 recipe is returned.
 
-### Example 3: Machines able to produce a recipe
+### Example 4: Machines able to produce a recipe
 
 But which machines can actually produce the recipe from example #2? Let's find it out :D
 
